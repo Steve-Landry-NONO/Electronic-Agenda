@@ -13,8 +13,8 @@ def notify_appointment_desktop(title, message):
         timeout=10  # Temps d'affichage de la notification
     )
 def send_email(subject, message, to_email):
-    from_email = "nonostevelandry@gmail.com"
-    from_password = "a1b2c3d4"
+    from_email = "historical-placeholder@example.invalid"
+    from_password = "REDACTED"
     smtp_server = "smtp.gmail.com"
     smtp_port = 587  # Port SMTP pour la plupart des services
 
@@ -34,7 +34,7 @@ def notify_user(appointment):
     title = 'Rappel de Rendez-vous'
     message = f"Vous avez un rendez-vous : {appointment['description']} à {appointment['date_time'].strftime('%Y-%m-%d %H:%M')}"
     notify_appointment_desktop(title, message)
-    send_email(title, message, "stevelandryk89@gmail.com")
+    send_email(title, message, "recipient@example.invalid")
 
 def check_for_upcoming_appointments():
     now = datetime.datetime.now()
