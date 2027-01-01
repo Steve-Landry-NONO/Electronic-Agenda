@@ -27,3 +27,7 @@ Le test navigateur crée une base temporaire et exerce connexion, rendez-vous, a
 - Pour toute mise en ligne : HTTPS, stockage persistant, supervision du worker, sauvegardes et revue de sécurité.
 
 La V2 est un projet de portfolio mono-utilisateur, pas un service public homologué.
+
+### Première CI
+
+Les trois jobs Python 3.11, 3.12 et 3.13 sont passés. Le job navigateur a échoué avant l'exécution du test : `ubuntu-latest` a résolu Ubuntu 26.04, non pris en charge par la version Playwright épinglée. Le workflow est maintenant épinglé à Ubuntu 24.04 pour rejouer la recette sans neutraliser les contrôles.
