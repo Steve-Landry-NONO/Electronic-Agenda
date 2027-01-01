@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d33">
+  <meta name="description" content="Electronic Agenda, votre espace personnel pour organiser rendez-vous, anniversaires et notes.">
+  <title>Electronic Agenda · Espace personnel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="login-screen" class="login-screen" hidden>
+    <div class="login-card">
+      <div class="brand-symbol big">✦</div>
+      <div class="eyebrow">VOTRE ORGANISATION, SIMPLIFIÉE</div>
+      <h1>Bienvenue dans votre espace.</h1>
+      <p>Un agenda personnel pour garder l'essentiel à portée de main.</p>
+      <form id="login-form">
+        <label for="login-password">Mot de passe</label>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" minlength="12" required placeholder="Votre mot de passe">
+        <button type="submit" class="button primary stretch">Ouvrir mon agenda <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="login-error" class="error-text" role="alert"></p>
+      <div class="login-foot">Electronic Agenda <span>·</span> Projet Python depuis 2024</div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-symbol">✦</div><div><strong>Electronic</strong><span>Agenda</span></div></div>
+      <div class="side-label">MON ESPACE</div>
+      <nav class="navigation" aria-label="Navigation principale">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">◫</span> Vue d'ensemble</button>
+        <button class="nav-link" data-view="appointments"><span class="nav-icon">▦</span> Rendez-vous</button>
+        <button class="nav-link" data-view="birthdays"><span class="nav-icon">♡</span> Anniversaires</button>
+        <button class="nav-link" data-view="notes"><span class="nav-icon">▤</span> Mes notes</button>
+      </nav>
+      <div class="side-bottom"><div class="side-tip"><span>✧</span><strong>Le temps est précieux.</strong><p>Gardez du temps pour les moments qui comptent.</p></div><div class="side-version">VERSION 2.0 · REPRISE 2027</div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb">Espace personnel <span>/</span> <strong id="breadcrumb-name">Vue d'ensemble</strong></div><div class="top-actions"><span class="live-dot"></span><span class="online-label">Agenda personnel</span><button id="logout" class="icon-button" title="Se déconnecter" aria-label="Se déconnecter">⇥</button></div></header>
+      <div class="content">
+        <section class="page-heading"><div><div id="page-eyebrow" class="eyebrow">VOTRE TABLEAU DE BORD</div><h1 id="page-title">Votre temps, votre rythme.</h1><p id="page-description">Chaque rendez-vous et chaque moment important, au même endroit.</p></div><button id="add-primary" class="button primary">+ Nouvel événement</button></section>
+        <section id="reminder-panel" class="panel reminder-panel" hidden aria-label="Rappels à traiter"><div class="panel-heading"><h3>Rappels</h3></div><div id="reminder-list" aria-live="polite"></div></section>
+        <section id="dashboard-view" class="view">
+          <div class="greeting-strip"><div><span class="greeting-mini">BONJOUR ☀</span><h2>Faisons de cette journée<br>une belle journée.</h2><p id="today-label"></p></div><div class="greeting-illustration" aria-hidden="true"><div class="sun-orbit"><div class="sun-core">✦</div></div></div></div>
+          <div class="stat-grid"><div class="stat-card"><span class="stat-icon blue">▦</span><div><span class="stat-label">Rendez-vous à venir</span><strong id="stat-appointments">0</strong><small>Prochaines échéances</small></div></div><div class="stat-card"><span class="stat-icon peach">♡</span><div><span class="stat-label">Anniversaires à venir</span><strong id="stat-birthdays">0</strong><small>Dans les 30 jours</small></div></div><div class="stat-card"><span class="stat-icon green">▤</span><div><span class="stat-label">Notes personnelles</span><strong id="stat-notes">0</strong><small>Idées & pensées sauvegardées</small></div></div></div>
+          <div class="dashboard-grid"><div class="panel"><div class="panel-heading"><div><span class="eyebrow">À NE PAS MANQUER</span><h3>Prochains rendez-vous</h3></div><button class="text-button" data-nav="appointments">Tout voir ↗</button></div><div id="upcoming-list" class="item-list"></div></div><div class="panel"><div class="panel-heading"><div><span class="eyebrow">VOTRE PLANNING</span><h3>Calendrier</h3></div></div><div id="dashboard-calendar"></div></div></div>
+        </section>
+        <section id="appointments-view" class="view" hidden><div class="panel wide"><div class="panel-heading"><div><span class="eyebrow">VOS ÉVÉNEMENTS</span><h3>Tous les rendez-vous</h3></div><button class="button subtle" data-add="appointments">+ Ajouter</button></div><div id="appointment-list" class="item-list"></div></div></section>
+        <section id="birthdays-view" class="view" hidden><div class="panel wide"><div class="panel-heading"><div><span class="eyebrow">LES PERSONNES QUI COMPTENT</span><h3>Anniversaires</h3></div><button class="button subtle" data-add="birthdays">+ Ajouter</button></div><div id="birthday-list" class="item-list"></div></div></section>
+        <section id="notes-view" class="view" hidden><div class="panel wide"><div class="panel-heading"><div><span class="eyebrow">VOS IDÉES</span><h3>Notes personnelles</h3></div><button class="button subtle" data-add="notes">+ Nouvelle note</button></div><div id="notes-grid" class="notes-grid"></div></div></section>
+        <footer class="footer"><span>Electronic Agenda · Python & SQLite</span><span>Un projet personnel né en 2024, réinventé en 2027.</span><button id="enable-notifications" class="text-button">Activer les rappels navigateur</button></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor"><form id="editor-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">ELECTRONIC AGENDA</div><h2 id="editor-title">Nouvel élément</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Fermer">×</button></div><div id="editor-fields" class="form-fields"></div><p id="editor-error" class="error-text" role="alert"></p><div class="modal-actions"><button type="button" class="button subtle" id="cancel-editor">Annuler</button><button type="submit" class="button primary">Enregistrer</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
